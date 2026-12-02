@@ -1,0 +1,26 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Private credentials
+.env
+.streamlit/secrets.toml
+
+# Local data - temporarily excluded pending licensing review
+data/
+
+# Downloaded project archive
+*.zip
+
+# Generated PDF reports
+reports/*.pdf
+
+# IDE and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
