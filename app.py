@@ -33,48 +33,65 @@ st.set_page_config(
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
 
-# Premium Quant Finance Terminal UI
+# Executive Finance UI — slate, white and restrained blue/teal
 st.markdown("""
 <style>
-:root { --ink:#172b4d; --muted:#52647d; --line:#d8e1ec; --accent:#087f8c; }
-.stApp { background:#f3f6fb; color:var(--ink); }
-[data-testid="stHeader"] { background:rgba(243,246,251,.96); }
-[data-testid="stSidebar"] { background:#e8eef6; border-right:1px solid #cbd6e3; }
-[data-testid="stSidebar"] * { color:#172b4d !important; }
+:root {
+  --ink:#17243a; --muted:#53647a; --line:#d7e0ea;
+  --navy:#142b4a; --blue:#245b91; --teal:#087f8c;
+}
+.stApp { background:#f5f7fa; color:var(--ink); }
+[data-testid="stHeader"] { background:rgba(245,247,250,.97); }
+[data-testid="stSidebar"] { background:#edf1f6; border-right:1px solid #d5dee8; }
+[data-testid="stSidebar"] * { color:#1c2e45 !important; }
 .block-container { max-width:1500px; padding-top:2rem; padding-bottom:3rem; }
-h1,h2,h3,h4 { color:#14243b !important; letter-spacing:-.02em; }
+h1,h2,h3,h4 { color:#172b46 !important; letter-spacing:-.018em; }
 h1 { font-size:clamp(1.8rem,3vw,2.55rem) !important; font-weight:750 !important; }
 h2,h3 { font-weight:680 !important; }
-p,label,[data-testid="stCaptionContainer"] { color:#52647d; }
-[data-testid="stMetric"] { background:#fff; border:1px solid #d5dfeb; border-left:4px solid #087f8c; border-radius:12px; padding:17px 19px; box-shadow:0 4px 14px rgba(31,52,79,.07); }
-[data-testid="stMetricLabel"] { color:#52647d !important; font-size:.84rem; font-weight:600; }
-[data-testid="stMetricValue"] { color:#14243b !important; font-weight:750; }
-[data-testid="stMetricDelta"] { color:#087f5b !important; }
-[data-testid="stTabs"] [role="tablist"] { gap:8px; border-bottom:1px solid #cbd6e3; }
-[data-testid="stTabs"] button[role="tab"] { color:#40536d; border-radius:9px 9px 0 0; padding:12px 17px; }
-[data-testid="stTabs"] button[aria-selected="true"] { color:#076b78; border-bottom:3px solid #087f8c; background:#e2f3f4; font-weight:700; }
-[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stExpander"] { border-color:#d5dfeb !important; border-radius:12px !important; }
-div[data-testid="stAlert"] { border-radius:10px; border:1px solid #d5dfeb; }
-.stButton>button,.stDownloadButton>button { border-radius:9px; border:1px solid #087f8c; background:#087f8c; color:#fff !important; font-weight:650; transition:.18s ease; }
-.stButton>button:hover,.stDownloadButton>button:hover { border-color:#075e68; background:#075e68; color:#fff !important; transform:translateY(-1px); }
-[data-testid="stDataFrame],[data-testid="stTable"] { border:1px solid #d5dfeb; border-radius:10px; overflow:hidden; }
-[data-testid="stPlotlyChart"] { background:#fff; border:1px solid #d5dfeb; border-radius:12px; padding:8px 8px 2px; box-shadow:0 4px 14px rgba(31,52,79,.06); }
-hr { border-color:#d5dfeb !important; }
-input,textarea,[data-baseweb="select"]>div { background-color:#fff !important; color:#172b4d !important; border-color:#b9c7d8 !important; }
-small { color:#52647d; }
+p,label,[data-testid="stCaptionContainer"] { color:#53647a; }
+[data-testid="stMetric"] {
+  background:#fff; border:1px solid #d9e2ec; border-top:3px solid #245b91;
+  border-radius:10px; padding:16px 18px; box-shadow:0 2px 8px rgba(24,43,68,.045);
+}
+[data-testid="stMetricLabel"] { color:#53647a !important; font-size:.84rem; font-weight:600; }
+[data-testid="stMetricValue"] { color:#172b46 !important; font-weight:750; }
+[data-testid="stMetricDelta"] { color:#087f65 !important; }
+[data-testid="stTabs"] [role="tablist"] { gap:7px; border-bottom:1px solid #d5dee8; }
+[data-testid="stTabs"] button[role="tab"] { color:#43556d; border-radius:7px 7px 0 0; padding:11px 15px; }
+[data-testid="stTabs"] button[aria-selected="true"] {
+  color:#174c7d; border-bottom:3px solid #245b91; background:#e8eff7; font-weight:700;
+}
+[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stExpander"] { border-color:#d9e2ec !important; border-radius:10px !important; }
+div[data-testid="stAlert"] { border-radius:9px; border:1px solid #d9e2ec; }
+.stButton>button,.stDownloadButton>button {
+  border-radius:8px; border:1px solid #245b91; background:#245b91;
+  color:#fff !important; font-weight:650; transition:.18s ease;
+}
+.stButton>button:hover,.stDownloadButton>button:hover {
+  border-color:#183f68; background:#183f68; color:#fff !important; transform:translateY(-1px);
+}
+[data-testid="stDataFrame],[data-testid="stTable"] { border:1px solid #d9e2ec; border-radius:9px; overflow:hidden; }
+[data-testid="stPlotlyChart"] { background:#fff; border:1px solid #d9e2ec; border-radius:10px; padding:7px 7px 2px; }
+hr { border-color:#d9e2ec !important; }
+input,textarea,[data-baseweb="select"]>div { background-color:#fff !important; color:#1c2e45 !important; border-color:#bdc9d7 !important; }
+small { color:#53647a; }
 @media(max-width:768px) { .block-container { padding-left:1rem; padding-right:1rem; } [data-testid="stMetric"] { padding:12px; } }
 </style>
 """, unsafe_allow_html=True)
+
+# Consistent executive palette for Plotly Express charts
+px.defaults.template = "plotly_white"
+px.defaults.color_discrete_sequence = ["#245B91", "#0B8F87", "#D49A35", "#7656A6", "#D45D5D", "#5D7896"]
 
 
 st.markdown(
     """
     <div style="padding: 4px 0 18px 0;">
-      <div style="font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#087f8c;font-weight:700;">
+      <div style="font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#245b91;font-weight:700;">
         QUANTITATIVE FINANCE • PAKISTAN STOCK EXCHANGE
       </div>
-      <h1 style="margin:.35rem 0 .25rem 0;">PSX Portfolio Risk <span style="color:#087f8c;">&</span> VaR Simulator</h1>
-      <div style="color:#52647d;font-size:1rem;">Portfolio analytics · Risk measurement · Optimization · Model validation</div>
+      <h1 style="margin:.35rem 0 .25rem 0;">PSX Portfolio Risk <span style="color:#0b8f87;">&</span> VaR Simulator</h1>
+      <div style="color:#53647a;font-size:1rem;">Portfolio analytics · Risk measurement · Optimization · Model validation</div>
     </div>
     """,
     unsafe_allow_html=True
@@ -641,17 +658,32 @@ with tab1:
         hovertemplate="Selected: "+selected_portfolio+"<br>Volatility: %{x:.2f}%<br>Return: %{y:.2f}%<br>Sharpe: %{z:.3f}<extra></extra>"
     ))
     landscape_fig.update_layout(
-        template="plotly_white", height=560,
-        paper_bgcolor="#f8fafc", plot_bgcolor="#f8fafc",
-        margin=dict(l=0,r=0,t=35,b=0), legend=dict(orientation="h",y=1.02),
+        template="plotly_white", height=590,
+        paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
+        font=dict(family="Arial, sans-serif", color="#26384f"),
+        margin=dict(l=0,r=0,t=42,b=0),
+        legend=dict(orientation="h", y=1.04, font=dict(color="#26384f")),
         scene=dict(
-            bgcolor="#f8fafc",
+            bgcolor="#14243a",
             xaxis_title="Annualized volatility (%)",
             yaxis_title="Annualized return (%)",
             zaxis_title="Sharpe ratio",
-            xaxis=dict(gridcolor="rgba(100,116,139,.28)"),
-            yaxis=dict(gridcolor="rgba(170,190,220,.16)"),
-            zaxis=dict(gridcolor="rgba(170,190,220,.16)")
+            xaxis=dict(
+                backgroundcolor="#1c304a", gridcolor="#52677f",
+                linecolor="#8da2b9", zerolinecolor="#71869d",
+                tickfont=dict(color="#f1f5f9"), titlefont=dict(color="#ffffff")
+            ),
+            yaxis=dict(
+                backgroundcolor="#1c304a", gridcolor="#52677f",
+                linecolor="#8da2b9", zerolinecolor="#71869d",
+                tickfont=dict(color="#f1f5f9"), titlefont=dict(color="#ffffff")
+            ),
+            zaxis=dict(
+                backgroundcolor="#1c304a", gridcolor="#52677f",
+                linecolor="#8da2b9", zerolinecolor="#71869d",
+                tickfont=dict(color="#f1f5f9"), titlefont=dict(color="#ffffff")
+            ),
+            camera=dict(eye=dict(x=1.55, y=1.55, z=1.15))
         )
     )
     st.plotly_chart(landscape_fig, use_container_width=True)
@@ -955,18 +987,25 @@ with tab4:
             z=corr_values,
             x=np.arange(len(correlation.columns)),
             y=np.arange(len(correlation.index)),
-            colorscale=[[0,"#4338ca"],[.5,"#e0f2fe"],[1,"#0f9d78"]],
-            cmin=-1, cmax=1, colorbar=dict(title="Correlation")
+            colorscale="RdYlBu",
+            reversescale=True,
+            cmin=-1, cmax=1,
+            colorbar=dict(title="Correlation", tickfont=dict(color="#26384f"), titlefont=dict(color="#26384f")),
+            lighting=dict(ambient=0.72, diffuse=0.85, specular=0.35, roughness=0.55, fresnel=0.12),
+            lightposition=dict(x=100, y=200, z=300),
+            contours=dict(z=dict(show=True, usecolormap=True, project_z=True))
         )])
         corr_surface.update_layout(
-            template="plotly_white", height=560,
+            template="plotly_white", height=590,
             paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
+            font=dict(family="Arial, sans-serif", color="#26384f"),
             margin=dict(l=0,r=0,t=35,b=0),
             scene=dict(
-                bgcolor="#f8fafc",
-                xaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.columns))), ticktext=list(correlation.columns.astype(str))),
-                yaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.index))), ticktext=list(correlation.index.astype(str))),
-                zaxis=dict(title="Correlation", range=[-1,1])
+                bgcolor="#14243a",
+                xaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.columns))), ticktext=list(correlation.columns.astype(str)), backgroundcolor="#1c304a", gridcolor="#52677f", linecolor="#8da2b9", tickfont=dict(color="#ffffff"), titlefont=dict(color="#ffffff")),
+                yaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.index))), ticktext=list(correlation.index.astype(str)), backgroundcolor="#1c304a", gridcolor="#52677f", linecolor="#8da2b9", tickfont=dict(color="#ffffff"), titlefont=dict(color="#ffffff")),
+                zaxis=dict(title="Correlation", range=[-1,1], backgroundcolor="#1c304a", gridcolor="#52677f", linecolor="#8da2b9", tickfont=dict(color="#ffffff"), titlefont=dict(color="#ffffff")),
+                camera=dict(eye=dict(x=1.55, y=1.55, z=1.15))
             )
         )
         st.plotly_chart(corr_surface, use_container_width=True)
