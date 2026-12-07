@@ -1002,8 +1002,8 @@ with tab4:
         corr_values = correlation.to_numpy(dtype=float)
         corr_surface = go.Figure(data=[go.Surface(
             z=corr_values,
-            x=correlation.columns.astype(str),
-            y=correlation.index.astype(str),
+            x=np.arange(len(correlation.columns)),
+            y=np.arange(len(correlation.index)),
             colorscale=[[0,"#6658b8"],[.5,"#172f4b"],[1,"#42d7c5"]],
             cmin=-1, cmax=1, colorbar=dict(title="Correlation")
         )])
@@ -1013,10 +1013,9 @@ with tab4:
             margin=dict(l=0,r=0,t=35,b=0),
             scene=dict(
                 bgcolor="rgba(0,0,0,0)",
-                xaxis_title="Company",
-                yaxis_title="Company",
-                zaxis_title="Correlation",
-                zaxis=dict(range=[-1,1])
+                xaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.columns))), ticktext=list(correlation.columns.astype(str))),
+                yaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.index))), ticktext=list(correlation.index.astype(str))),
+                zaxis=dict(title="Correlation", range=[-1,1])
             )
         )
         st.plotly_chart(corr_surface, use_container_width=True)
