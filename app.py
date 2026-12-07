@@ -33,7 +33,7 @@ st.set_page_config(
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
 
-# Professional finance UI — refined slate, ivory and deep blue
+# Professional finance UI — deep navy, emerald and bronze palette
 st.markdown("""
 <style>
 :root { --navy:#0D1B30; --panel:#14263B; --panel2:#193740; --emerald:#1D8067; --teal:#368B82; --bronze:#B9825C; --ivory:#EDEDEA; --muted:#A9B9C7; --line:#294357; }
@@ -66,7 +66,7 @@ small { color:#A9B9C7; }
 </style>
 """, unsafe_allow_html=True)
 
-px.defaults.template = "plotly_white"
+px.defaults.template = "plotly_dark"
 px.defaults.color_discrete_sequence = ["#36B88D", "#D6A078", "#70C6C0", "#AFC4D5", "#8E9FB8", "#EDEDEA"]
 
 st.markdown(
