@@ -33,10 +33,100 @@ st.set_page_config(
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
 
-st.title("📈 PSX Portfolio Risk & Optimization Simulator")
-st.caption(
-    "Portfolio analytics, risk measurement and investment "
-    "decision support using historical Pakistan Stock Exchange data."
+# Premium Quant Finance Terminal UI
+st.markdown("""
+<style>
+:root {
+  --ink: #eaf0fb;
+  --muted: #9aabc4;
+  --panel: #111d31;
+  --panel-2: #17263d;
+  --line: rgba(151, 177, 211, .16);
+  --accent: #35d6c4;
+  --accent-2: #8b7cff;
+}
+.stApp {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(48, 103, 166, .22), transparent 34%),
+    radial-gradient(ellipse at 92% 8%, rgba(92, 70, 172, .17), transparent 30%),
+    linear-gradient(145deg, #081321 0%, #0b1728 48%, #0b1423 100%);
+  color: var(--ink);
+}
+[data-testid="stHeader"] { background: rgba(8, 19, 33, .72); }
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #101e32 0%, #0b1626 100%);
+  border-right: 1px solid var(--line);
+}
+[data-testid="stSidebar"] * { color: #e5edf9; }
+.block-container { max-width: 1500px; padding-top: 2rem; padding-bottom: 3rem; }
+h1, h2, h3 { color: #f1f6ff !important; letter-spacing: -.025em; }
+h1 { font-size: clamp(1.8rem, 3vw, 2.55rem) !important; font-weight: 750 !important; }
+h2, h3 { font-weight: 650 !important; }
+p, label, [data-testid="stCaptionContainer"] { color: var(--muted); }
+[data-testid="stMetric"] {
+  background: linear-gradient(145deg, rgba(25, 43, 67, .94), rgba(15, 29, 48, .94));
+  border: 1px solid rgba(113, 157, 204, .22);
+  border-radius: 16px;
+  padding: 17px 19px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
+}
+[data-testid="stMetricLabel"] { color: #9fb2cc !important; font-size: .82rem; }
+[data-testid="stMetricValue"] { color: #f5f8ff !important; font-weight: 750; }
+[data-testid="stMetricDelta"] { color: #54d6bd !important; }
+[data-testid="stTabs"] [role="tablist"] {
+  gap: 8px; border-bottom: 1px solid var(--line);
+}
+[data-testid="stTabs"] button[role="tab"] {
+  color: #a9bad2; border-radius: 10px 10px 0 0; padding: 12px 17px;
+}
+[data-testid="stTabs"] button[aria-selected="true"] {
+  color: #53e0ce; border-bottom: 2px solid #35d6c4;
+  background: rgba(53, 214, 196, .07);
+}
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stExpander"] {
+  border-color: var(--line) !important; border-radius: 15px !important;
+}
+div[data-testid="stAlert"] { border-radius: 13px; border: 1px solid var(--line); }
+.stButton > button, .stDownloadButton > button {
+  border-radius: 10px; border: 1px solid rgba(83, 224, 206, .35);
+  background: linear-gradient(110deg, rgba(35, 151, 150, .22), rgba(111, 91, 205, .22));
+  color: #eafcff; font-weight: 650; transition: .2s ease;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+  border-color: #53e0ce; color: white; transform: translateY(-1px);
+}
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+[data-testid="stPlotlyChart"] {
+  background: linear-gradient(145deg, rgba(17, 31, 51, .76), rgba(12, 24, 40, .72));
+  border: 1px solid var(--line); border-radius: 16px;
+  padding: 8px 8px 2px; box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+hr { border-color: var(--line) !important; }
+input, textarea, [data-baseweb="select"] > div {
+  background-color: #14243a !important; border-color: #2a405d !important;
+}
+small { color: var(--muted); }
+@media (max-width: 768px) {
+  .block-container { padding-left: 1rem; padding-right: 1rem; }
+  [data-testid="stMetric"] { padding: 12px; }
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+st.markdown(
+    """
+    <div style="padding: 4px 0 18px 0;">
+      <div style="font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#53d9c9;font-weight:700;">
+        QUANTITATIVE FINANCE • PAKISTAN STOCK EXCHANGE
+      </div>
+      <h1 style="margin:.35rem 0 .25rem 0;">PSX Portfolio Risk <span style="color:#53d9c9;">&</span> VaR Simulator</h1>
+      <div style="color:#9aabc4;font-size:1rem;">Portfolio analytics · Risk measurement · Optimization · Model validation</div>
+    </div>
+    """,
+    unsafe_allow_html=True
 )
 
 
@@ -544,6 +634,77 @@ with tab1:
             use_container_width=True
         )
 
+
+    # 3D visual representation of sampled long-only portfolio combinations.
+    st.markdown("#### 3D portfolio risk–return landscape")
+    st.caption("Each point represents a reproducible sample of long-only allocations. Axes show annualized volatility, annualized return and Sharpe ratio; this is a visualization of the existing return history, not a new optimization result.")
+    @st.cache_data
+    def sampled_portfolio_surface(return_frame):
+        matrix = return_frame.to_numpy(dtype=float)
+        mean_vector = matrix.mean(axis=0)
+        covariance_matrix = np.cov(matrix, rowvar=False)
+        rng = np.random.default_rng(461)
+        sampled_weights = rng.dirichlet(np.ones(matrix.shape[1]), size=650)
+        annual_returns = sampled_weights @ mean_vector * 252
+        annual_vols = np.sqrt(
+            np.einsum("ij,jk,ik->i", sampled_weights, covariance_matrix, sampled_weights) * 252
+        )
+        sharpes = np.divide(
+            annual_returns, annual_vols,
+            out=np.zeros_like(annual_returns), where=annual_vols > 0
+        )
+        return pd.DataFrame({
+            "Annualized Volatility (%)": annual_vols * 100,
+            "Annualized Return (%)": annual_returns * 100,
+            "Sharpe Ratio": sharpes
+        })
+
+    landscape = sampled_portfolio_surface(returns)
+    selected_point = pd.DataFrame({
+        "Annualized Volatility (%)": [annual_volatility * 100],
+        "Annualized Return (%)": [annual_return * 100],
+        "Sharpe Ratio": [sharpe_ratio]
+    })
+    landscape_fig = go.Figure()
+    landscape_fig.add_trace(go.Scatter3d(
+        x=landscape["Annualized Volatility (%)"],
+        y=landscape["Annualized Return (%)"],
+        z=landscape["Sharpe Ratio"],
+        mode="markers",
+        marker=dict(
+            size=3, color=landscape["Sharpe Ratio"],
+            colorscale=[[0,"#6658b8"],[.5,"#278eaa"],[1,"#55e0c2"]],
+            opacity=.72, colorbar=dict(title="Sharpe")
+        ),
+        name="Sampled allocations",
+        hovertemplate="Volatility: %{x:.2f}%<br>Return: %{y:.2f}%<br>Sharpe: %{z:.3f}<extra></extra>"
+    ))
+    landscape_fig.add_trace(go.Scatter3d(
+        x=selected_point["Annualized Volatility (%)"],
+        y=selected_point["Annualized Return (%)"],
+        z=selected_point["Sharpe Ratio"],
+        mode="markers+text",
+        marker=dict(size=8, color="#ffca70", symbol="diamond", line=dict(color="#fff0cf",width=1)),
+        text=[selected_portfolio], textposition="top center",
+        name="Selected portfolio",
+        hovertemplate="Selected: "+selected_portfolio+"<br>Volatility: %{x:.2f}%<br>Return: %{y:.2f}%<br>Sharpe: %{z:.3f}<extra></extra>"
+    ))
+    landscape_fig.update_layout(
+        template="plotly_dark", height=560,
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        margin=dict(l=0,r=0,t=35,b=0), legend=dict(orientation="h",y=1.02),
+        scene=dict(
+            bgcolor="rgba(0,0,0,0)",
+            xaxis_title="Annualized volatility (%)",
+            yaxis_title="Annualized return (%)",
+            zaxis_title="Sharpe ratio",
+            xaxis=dict(gridcolor="rgba(170,190,220,.16)"),
+            yaxis=dict(gridcolor="rgba(170,190,220,.16)"),
+            zaxis=dict(gridcolor="rgba(170,190,220,.16)")
+        )
+    )
+    st.plotly_chart(landscape_fig, use_container_width=True)
+
     with col2:
 
         st.subheader("Portfolio Return Distribution")
@@ -666,6 +827,37 @@ with tab2:
         use_container_width=True,
         hide_index=True
     )
+
+
+    st.markdown("#### Risk model comparison")
+    risk_visual = pd.DataFrame({
+        "Model": ["Historical", "Parametric", "Monte Carlo", "Dynamic GBM"],
+        "VaR": [
+            risk_results["Historical VaR"],
+            risk_results["Parametric VaR"],
+            risk_results["Monte Carlo VaR"],
+            risk_results["Dynamic GBM VaR"]
+        ],
+        "Expected Shortfall": [
+            risk_results["Historical ES"],
+            risk_results["Parametric ES"],
+            risk_results["Monte Carlo ES"],
+            risk_results["Dynamic GBM ES"]
+        ]
+    }).melt(id_vars="Model", var_name="Measure", value_name="Loss (PKR)")
+    risk_figure = px.bar(
+        risk_visual, x="Loss (PKR)", y="Model", color="Measure",
+        barmode="group", orientation="h",
+        color_discrete_sequence=["#38d6c5", "#8d83ff"],
+        title="One-day loss estimates by risk model",
+        template="plotly_dark"
+    )
+    risk_figure.update_layout(
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#dce8f8"), legend_title_text="",
+        margin=dict(l=10,r=20,t=55,b=10), height=390
+    )
+    st.plotly_chart(risk_figure, use_container_width=True)
 
     st.warning(
         "VaR estimates a one-day loss threshold, not the maximum possible loss. "
@@ -805,6 +997,30 @@ with tab4:
             heatmap,
             use_container_width=True
         )
+
+        st.markdown("#### 3D correlation surface")
+        corr_values = correlation.to_numpy(dtype=float)
+        corr_surface = go.Figure(data=[go.Surface(
+            z=corr_values,
+            x=correlation.columns.astype(str),
+            y=correlation.index.astype(str),
+            colorscale=[[0,"#6658b8"],[.5,"#172f4b"],[1,"#42d7c5"]],
+            cmin=-1, cmax=1, colorbar=dict(title="Correlation")
+        )])
+        corr_surface.update_layout(
+            template="plotly_dark", height=560,
+            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+            margin=dict(l=0,r=0,t=35,b=0),
+            scene=dict(
+                bgcolor="rgba(0,0,0,0)",
+                xaxis_title="Company",
+                yaxis_title="Company",
+                zaxis_title="Correlation",
+                zaxis=dict(range=[-1,1])
+            )
+        )
+        st.plotly_chart(corr_surface, use_container_width=True)
+
 
     st.subheader("Closing Prices")
 
