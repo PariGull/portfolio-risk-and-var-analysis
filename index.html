@@ -1,70 +1,84 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b192c">
-  <meta name="description" content="PSX Portfolio Risk & VaR Simulator — interactive portfolio analysis and financial risk dashboard.">
-  <title>PSX Portfolio Risk &amp; VaR Simulator</title>
-  <style>
-    :root{color-scheme:dark;--bg:#091729;--panel:#10283a;--teal:#1d8067;--mint:#64c9a5;--gold:#d6a078;--text:#edf2f2;--muted:#a9bbc8}
-    *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;background:linear-gradient(145deg,#091729,#102b3b 62%,#123b3a);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .topbar{height:72px;padding:0 clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #294357;background:rgba(9,23,41,.82);backdrop-filter:blur(14px)}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.01em}
-    .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#1d8067,#45b58d);display:grid;place-items:center;color:white;font-size:18px;box-shadow:0 5px 18px #1d806755}
-    .brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
-    .actions{display:flex;align-items:center;gap:12px}
-    a{color:inherit;text-decoration:none}
-    .link{font-size:13px;color:#c4d2d8;padding:10px 13px}
-    .button{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:11px 18px;background:linear-gradient(110deg,#176b59,#239477);border:1px solid #58b99a;color:#fff;font-weight:700;font-size:13px;box-shadow:0 7px 22px #176b5940}
-    main{max-width:1600px;margin:auto;padding:28px clamp(14px,3vw,42px) 24px}
-    .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 20px}
-    .eyebrow{color:var(--mint);font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:800}
-    h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin:7px 0 6px}
-    .sub{color:var(--muted);font-size:14px;margin:0;line-height:1.6}
-    .status{font-size:12px;color:#aee4cf;white-space:nowrap;display:flex;align-items:center;gap:8px;padding-bottom:4px}
-    .dot{width:8px;height:8px;border-radius:50%;background:#48c995;box-shadow:0 0 12px #48c995}
-    .frame-shell{overflow:hidden;border:1px solid #355466;border-radius:16px;background:#0d1b30;box-shadow:0 24px 70px #0007}
-    .frame-head{height:42px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:#12263a;border-bottom:1px solid #294357;color:#b8c9d2;font-size:11px}
-    .lights{display:flex;gap:6px}.lights i{width:7px;height:7px;border-radius:50%;background:#55717d}.lights i:first-child{background:#c78c70}.lights i:nth-child(2){background:#d7b66f}.lights i:nth-child(3){background:#55a987}
-    .frame-head span:last-child{letter-spacing:.06em;text-transform:uppercase}
-    iframe{display:block;width:100%;height:calc(100vh - 190px);min-height:680px;border:0;background:#0d1b30}
-    footer{display:flex;justify-content:space-between;gap:15px;color:#8fa5b4;font-size:11px;padding:15px 4px 0}
-    @media(max-width:700px){.topbar{height:62px}.link{display:none}.intro{align-items:flex-start;flex-direction:column}.status{padding:0}iframe{height:calc(100vh - 205px);min-height:620px}.button{padding:10px 13px;font-size:12px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0D1B30">
+<meta name="description" content="Native Vercel PSX Portfolio Risk and VaR Simulator">
+<title>PSX Portfolio Risk & VaR Simulator</title>
+<link rel="preconnect" href="https://cdn.plot.ly">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="PSX Portfolio Risk Simulator home">
-      <span class="mark">Σ</span>
-      <span>PSX Risk Lab<small>Portfolio analytics</small></span>
-    </a>
-    <nav class="actions">
-      <a class="link" href="https://github.com/PariGull/portfolio-risk-and-var-analysis" target="_blank" rel="noreferrer">Source code ↗</a>
-      <a class="button" href="https://portfolio-risk-and-var-analysis-adf5hjc6mcsafmt4ifpx8m.streamlit.app/" target="_blank" rel="noreferrer">Open dashboard ↗</a>
-    </nav>
-  </header>
-  <main>
-    <section class="intro">
-      <div>
-        <div class="eyebrow">Quantitative finance · Pakistan Stock Exchange</div>
-        <h1>Portfolio Risk &amp; VaR Simulator</h1>
-        <p class="sub">Explore portfolio performance, volatility, optimization strategies and market risk models.</p>
-      </div>
-      <div class="status"><span class="dot"></span> Live dashboard hosted on Streamlit</div>
-    </section>
-    <section class="frame-shell" aria-label="Embedded portfolio dashboard">
-      <div class="frame-head"><span class="lights"><i></i><i></i><i></i></span><span>Interactive application</span></div>
-      <iframe
-        src="https://portfolio-risk-and-var-analysis-adf5hjc6mcsafmt4ifpx8m.streamlit.app/?embed=true"
-        title="PSX Portfolio Risk and VaR Simulator"
-        loading="eager"
-        allow="clipboard-read; clipboard-write"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen></iframe>
-    </section>
-    <footer><span>PSX Portfolio Risk &amp; VaR Simulator</span><span>Built for quantitative portfolio analysis</span></footer>
-  </main>
-</body>
-</html>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">Σ</span><span><b>PSX Risk Lab</b><small>PORTFOLIO ANALYTICS</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav id="nav">
+    <button class="nav-item active" data-tab="dashboard"><span>◫</span> Dashboard</button>
+    <button class="nav-item" data-tab="risk"><span>◈</span> Risk Analysis</button>
+    <button class="nav-item" data-tab="optimization"><span>⌘</span> Optimization</button>
+    <button class="nav-item" data-tab="market"><span>▦</span> Market Data</button>
+    <button class="nav-item" data-tab="backtesting"><span>◷</span> VaR Backtesting</button>
+    <button class="nav-item" data-tab="comparison"><span>▤</span> Model Comparison</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="live-dot"></span><span>Native Vercel application</span><small>PSX · Quantitative Finance</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">QUANTITATIVE FINANCE / PAKISTAN STOCK EXCHANGE</div><h1>Portfolio Risk <em>&</em> VaR Simulator</h1><p class="subtitle">Portfolio analytics · Risk measurement · Optimization · Model validation</p></div><div class="top-actions"><a href="https://github.com/PariGull/portfolio-risk-and-var-analysis" target="_blank" rel="noreferrer" class="ghost-btn">Source code ↗</a><button id="exportPdf" class="primary-btn">Export report ↓</button></div></header>
+<section class="config-panel">
+  <div class="config-title"><span class="config-icon">⚙</span><div><b>Portfolio Configuration</b><small>Adjust the investment scenario</small></div></div>
+  <label>Investment Amount (PKR)<input id="investment" type="number" min="1000" max="100000000" step="100000" value="1000000"></label>
+  <label>Portfolio Strategy<select id="portfolio"><option>Equal Weight</option><option>Minimum Variance</option><option>Maximum Sharpe</option></select></label>
+  <label>VaR Confidence<select id="confidence"><option value="0.95">95% Confidence</option><option value="0.99">99% Confidence</option></select></label>
+  <div class="config-note">Changes recalculate portfolio metrics and risk estimates.</div>
+</section>
+<div id="overview" class="metric-grid"></div>
+<div class="notice" id="portfolioNotice">Risk estimates are recalculated using the selected portfolio weights and investment amount.</div>
+<div class="tab-content" id="tab-dashboard">
+  <div class="section-head"><div><h2>Portfolio Dashboard</h2><p>Historical performance, allocation and sampled portfolio risk-return combinations.</p></div><span class="pill">OVERVIEW</span></div>
+  <div class="panel"><div class="panel-head"><div><h3>Historical Closing Prices</h3><p>Select the PSX stocks to display</p></div><div id="stockFilters" class="stock-filters"></div></div><div id="priceChart" class="chart"></div></div>
+  <div class="two-col"><div class="panel"><div class="panel-head"><div><h3>Portfolio Allocation</h3><p>Weight distribution by stock</p></div></div><div id="allocationChart" class="chart short"></div></div><div class="panel"><div class="panel-head"><div><h3>Daily Portfolio Return Distribution</h3><p>Historical return frequency</p></div></div><div id="returnChart" class="chart short"></div></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>3D Portfolio Risk–Return Landscape</h3><p>650 reproducible long-only allocation samples; selected strategy highlighted in bronze</p></div><span class="pill">3D VIEW</span></div><div id="landscapeChart" class="chart chart-3d"></div></div>
+</div>
+<div class="tab-content hidden" id="tab-risk">
+  <div class="section-head"><div><h2>Risk Analysis</h2><p>One-day Value at Risk and Expected Shortfall across four quantitative models.</p></div><span class="pill">CONFIDENCE <b id="riskConfidence">95%</b></span></div>
+  <div id="varCards" class="metric-grid four"></div><div id="esCards" class="metric-grid four"></div>
+  <div class="two-col"><div class="panel"><div class="panel-head"><div><h3>Risk Model Comparison</h3><p>One-day monetary loss estimates · PKR</p></div></div><div id="riskModelChart" class="chart"></div></div><div class="panel"><div class="panel-head"><div><h3>Time-Varying Parameters</h3><p>Dynamic GBM · latest 30-day drift and EWMA volatility</p></div></div><div id="dynamicParams" class="param-list"></div></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Risk Calculation Results</h3><p>Model-level VaR and Expected Shortfall</p></div><button class="small-btn" id="downloadRisk">Download CSV</button></div><div id="riskTable"></div></div>
+  <div class="notice warning">VaR estimates a one-day loss threshold, not the maximum possible loss. Historical VaR uses observed portfolio returns. Parametric and Monte Carlo models assume normally distributed returns. Dynamic GBM uses the latest 30-day average log return and EWMA volatility (λ = 0.94) for a one-day lognormal forecast.</div>
+</div>
+<div class="tab-content hidden" id="tab-optimization">
+  <div class="section-head"><div><h2>Portfolio Optimization</h2><p>Compare equal-weight, minimum-variance and maximum-Sharpe allocations.</p></div><span class="pill">ALLOCATION STRATEGIES</span></div>
+  <div class="panel"><div class="panel-head"><div><h3>Portfolio Performance Comparison</h3><p>Prepared strategy metrics from the project data</p></div></div><div id="optimizationMetrics"></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Portfolio Weight Comparison</h3><p>Asset allocation percentages across all three strategies</p></div></div><div id="weightChart" class="chart"></div><div id="weightTable"></div></div>
+  <div id="optimizationWarning" class="notice warning hidden">The maximum-Sharpe portfolio has a concentrated allocation. Review stock-level exposure and out-of-sample performance before relying on it.</div>
+</div>
+<div class="tab-content hidden" id="tab-market">
+  <div class="section-head"><div><h2>Market Data</h2><p>Historical PSX observations and cross-stock dependence.</p></div><span class="pill">10 COMPANIES</span></div>
+  <div id="marketMetrics" class="metric-grid three"></div>
+  <div class="panel"><div class="panel-head"><div><h3>Stock Correlation Matrix</h3><p>Pearson correlation of daily stock returns</p></div></div><div id="heatmap" class="chart"></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>3D Correlation Surface</h3><p>Pairwise correlation across the ten PSX stocks</p></div><span class="pill">3D VIEW</span></div><div id="correlation3d" class="chart chart-3d"></div></div>
+  <div class="two-col"><div class="panel"><div class="panel-head"><div><h3>Recent Daily Returns</h3><p>Last 20 complete observations</p></div></div><div id="returnsTable"></div></div><div class="panel"><div class="panel-head"><div><h3>Recent Closing Prices</h3><p>Last 20 trading observations · PKR</p></div></div><div id="pricesTable"></div></div></div>
+</div>
+<div class="tab-content hidden" id="tab-backtesting">
+  <div class="section-head"><div><h2>VaR Backtesting</h2><p>Evaluate Historical and Parametric VaR forecasts against out-of-sample returns.</p></div><span class="pill">OUT-OF-SAMPLE</span></div>
+  <div id="backtestMetrics" class="metric-grid two"></div>
+  <div class="panel"><div class="panel-head"><div><h3>VaR Model Performance</h3><p>127 test observations · expected breach frequency 5%</p></div></div><div id="backtestSummary"></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Actual Returns vs VaR Thresholds</h3><p>Actual daily returns and positive loss-threshold magnitudes</p></div></div><div id="backtestChart" class="chart"></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Backtesting Observations</h3><p>Out-of-sample daily records</p></div><button class="small-btn" id="downloadBacktest">Download CSV</button></div><div id="backtestTable"></div></div>
+  <div class="notice">The supplied backtest files contain 127 observations. The Kupiec test evaluates unconditional coverage; a model passing it is not automatically the best model.</div>
+</div>
+<div class="tab-content hidden" id="tab-comparison">
+  <div class="section-head"><div><h2>Risk Model Comparison</h2><p>Compare Historical, Parametric and Dynamic GBM VaR forecasts at 95% and 99% confidence.</p></div><span class="pill">MODEL VALIDATION</span></div>
+  <div class="panel"><div class="panel-head"><div><h3>Backtesting Results</h3><p>Expected breaches, observed breaches and Kupiec coverage statistics</p></div><button class="small-btn" id="downloadComparison">Download CSV</button></div><div id="comparisonTable"></div></div>
+  <div class="two-col"><div class="panel"><div class="panel-head"><div><h3>Expected vs Actual Breaches</h3><p>Counts for each confidence level</p></div></div><div id="breachCountChart" class="chart"></div></div><div class="panel"><div class="panel-head"><div><h3>VaR Breach Rate Comparison</h3><p>Observed breach rates by model and confidence</p></div></div><div id="breachRateChart" class="chart"></div></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Kupiec Coverage Test</h3><p>Null hypothesis: observed breach frequency matches expected frequency</p></div></div><div id="kupiecSummary" class="two-col"></div></div>
+  <div class="notice">A p-value below 0.05 indicates rejection of unconditional coverage at the 5% significance level. Kupiec coverage does not test breach clustering or the magnitude of losses.</div>
+</div>
+<footer class="footer"><span>PSX Portfolio Risk & VaR Simulator</span><span>Native Vercel deployment · No Streamlit embed</span><span>Educational and analytical use only</span></footer>
+</main></div>
+<div id="loading" class="loading">Loading PSX market data…</div>
+<script src="/app.js"></script>
+</body></html>
