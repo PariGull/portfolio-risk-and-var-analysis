@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b192c">
+  <meta name="description" content="PSX Portfolio Risk & VaR Simulator — interactive portfolio analysis and financial risk dashboard.">
+  <title>PSX Portfolio Risk &amp; VaR Simulator</title>
+  <style>
+    :root{color-scheme:dark;--bg:#091729;--panel:#10283a;--teal:#1d8067;--mint:#64c9a5;--gold:#d6a078;--text:#edf2f2;--muted:#a9bbc8}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:linear-gradient(145deg,#091729,#102b3b 62%,#123b3a);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .topbar{height:72px;padding:0 clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #294357;background:rgba(9,23,41,.82);backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.01em}
+    .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#1d8067,#45b58d);display:grid;place-items:center;color:white;font-size:18px;box-shadow:0 5px 18px #1d806755}
+    .brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+    .actions{display:flex;align-items:center;gap:12px}
+    a{color:inherit;text-decoration:none}
+    .link{font-size:13px;color:#c4d2d8;padding:10px 13px}
+    .button{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:11px 18px;background:linear-gradient(110deg,#176b59,#239477);border:1px solid #58b99a;color:#fff;font-weight:700;font-size:13px;box-shadow:0 7px 22px #176b5940}
+    main{max-width:1600px;margin:auto;padding:28px clamp(14px,3vw,42px) 24px}
+    .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 20px}
+    .eyebrow{color:var(--mint);font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:800}
+    h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin:7px 0 6px}
+    .sub{color:var(--muted);font-size:14px;margin:0;line-height:1.6}
+    .status{font-size:12px;color:#aee4cf;white-space:nowrap;display:flex;align-items:center;gap:8px;padding-bottom:4px}
+    .dot{width:8px;height:8px;border-radius:50%;background:#48c995;box-shadow:0 0 12px #48c995}
+    .frame-shell{overflow:hidden;border:1px solid #355466;border-radius:16px;background:#0d1b30;box-shadow:0 24px 70px #0007}
+    .frame-head{height:42px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:#12263a;border-bottom:1px solid #294357;color:#b8c9d2;font-size:11px}
+    .lights{display:flex;gap:6px}.lights i{width:7px;height:7px;border-radius:50%;background:#55717d}.lights i:first-child{background:#c78c70}.lights i:nth-child(2){background:#d7b66f}.lights i:nth-child(3){background:#55a987}
+    .frame-head span:last-child{letter-spacing:.06em;text-transform:uppercase}
+    iframe{display:block;width:100%;height:calc(100vh - 190px);min-height:680px;border:0;background:#0d1b30}
+    footer{display:flex;justify-content:space-between;gap:15px;color:#8fa5b4;font-size:11px;padding:15px 4px 0}
+    @media(max-width:700px){.topbar{height:62px}.link{display:none}.intro{align-items:flex-start;flex-direction:column}.status{padding:0}iframe{height:calc(100vh - 205px);min-height:620px}.button{padding:10px 13px;font-size:12px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="PSX Portfolio Risk Simulator home">
+      <span class="mark">Σ</span>
+      <span>PSX Risk Lab<small>Portfolio analytics</small></span>
+    </a>
+    <nav class="actions">
+      <a class="link" href="https://github.com/PariGull/portfolio-risk-and-var-analysis" target="_blank" rel="noreferrer">Source code ↗</a>
+      <a class="button" href="https://portfolio-risk-and-var-analysis-adf5hjc6mcsafmt4ifpx8m.streamlit.app/" target="_blank" rel="noreferrer">Open dashboard ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow">Quantitative finance · Pakistan Stock Exchange</div>
+        <h1>Portfolio Risk &amp; VaR Simulator</h1>
+        <p class="sub">Explore portfolio performance, volatility, optimization strategies and market risk models.</p>
+      </div>
+      <div class="status"><span class="dot"></span> Live dashboard hosted on Streamlit</div>
+    </section>
+    <section class="frame-shell" aria-label="Embedded portfolio dashboard">
+      <div class="frame-head"><span class="lights"><i></i><i></i><i></i></span><span>Interactive application</span></div>
+      <iframe
+        src="https://portfolio-risk-and-var-analysis-adf5hjc6mcsafmt4ifpx8m.streamlit.app/?embed=true"
+        title="PSX Portfolio Risk and VaR Simulator"
+        loading="eager"
+        allow="clipboard-read; clipboard-write"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </section>
+    <footer><span>PSX Portfolio Risk &amp; VaR Simulator</span><span>Built for quantitative portfolio analysis</span></footer>
+  </main>
+</body>
+</html>
