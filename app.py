@@ -1205,7 +1205,71 @@ with tab6:
             values="Breach Rate (%)"
         )
 
-        st.bar_chart(breach_chart)
+        breach_plot_data = (
+            breach_chart.reset_index()
+            .melt(
+                id_vars="Model",
+                var_name="Confidence",
+                value_name="Breach Rate (%)"
+            )
+        )
+
+        breach_figure = px.bar(
+            breach_plot_data,
+            x="Model",
+            y="Breach Rate (%)",
+            color="Confidence",
+            barmode="group",
+            text_auto=".2f",
+            color_discrete_sequence=["#36B88D", "#D6A078"],
+            template="plotly_dark"
+        )
+
+        breach_figure.update_layout(
+            paper_bgcolor="#111F33",
+            plot_bgcolor="#111F33",
+            font=dict(
+                family="Arial, sans-serif",
+                color="#EDEDEA",
+                size=13
+            ),
+            margin=dict(l=18, r=18, t=24, b=18),
+            legend=dict(
+                title="Confidence Level",
+                bgcolor="#172D43",
+                bordercolor="#45616D",
+                borderwidth=1,
+                font=dict(color="#EDEDEA")
+            ),
+            xaxis=dict(
+                title="Risk Model",
+                color="#EDEDEA",
+                showgrid=False,
+                zeroline=False,
+                tickfont=dict(color="#EDEDEA")
+            ),
+            yaxis=dict(
+                title="Breach Rate (%)",
+                color="#EDEDEA",
+                gridcolor="#385366",
+                zerolinecolor="#607887",
+                tickfont=dict(color="#EDEDEA")
+            )
+        )
+
+        breach_figure.update_traces(
+            textposition="outside",
+            textfont=dict(color="#EDEDEA", size=11),
+            marker_line_color="#DCE7E8",
+            marker_line_width=0.5,
+            cliponaxis=False
+        )
+
+        st.plotly_chart(
+            breach_figure,
+            use_container_width=True,
+            config={"displayModeBar": True, "displaylogo": False}
+        )
 
         # Kupiec test interpretation
         st.markdown("### Kupiec Coverage Test")
