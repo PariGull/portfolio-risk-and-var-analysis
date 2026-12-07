@@ -54,7 +54,63 @@ p,label,[data-testid="stCaptionContainer"] { color:#B9C8D2; }
 [data-testid="stTabs"] button[role="tab"] { color:#B9C8D2; border-radius:7px 7px 0 0; padding:11px 15px; }
 [data-testid="stTabs"] button[aria-selected="true"] { color:#F2C39B; border-bottom:3px solid #1D8067; background:#193740; font-weight:700; }
 [data-testid="stVerticalBlockBorderWrapper"],[data-testid="stExpander"] { border-color:#294357 !important; border-radius:10px !important; }
-div[data-testid="stAlert"] { border-radius:9px; border:1px solid #315264; background:#172D43; color:#EDEDEA; }
+/* Keep Streamlit notice/callout panels dark, with readable text and icons */
+[data-testid="stAlert"] {
+  background:#172D43 !important;
+  border:1px solid #3A6570 !important;
+  border-radius:9px !important;
+  color:#EDEDEA !important;
+}
+[data-testid="stAlert"] *,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p {
+  color:#EDEDEA !important;
+  opacity:1 !important;
+}
+[data-testid="stAlert"] svg { color:#70C6C0 !important; fill:currentColor; }
+
+/* Number-input steppers and select controls: remove pale default button areas */
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+  background:#172D43 !important;
+  color:#F4F1E9 !important;
+  border-color:#456174 !important;
+  -webkit-text-fill-color:#F4F1E9 !important;
+}
+[data-testid="stNumberInput"] button {
+  background:#193740 !important;
+  color:#EDEDEA !important;
+  border-color:#456174 !important;
+}
+[data-testid="stNumberInput"] button:hover {
+  background:#24594F !important;
+  color:#FFFFFF !important;
+}
+[data-testid="stNumberInput"] button svg,
+[data-testid="stNumberInput"] button [data-testid="stIcon"] {
+  color:#EDEDEA !important;
+  fill:currentColor !important;
+}
+[data-baseweb="select"] > div {
+  background:#172D43 !important;
+  color:#F4F1E9 !important;
+  border-color:#456174 !important;
+}
+[data-baseweb="select"] input,
+[data-baseweb="select"] svg {
+  color:#EDEDEA !important;
+  fill:currentColor !important;
+}
+[data-baseweb="select"] [role="option"] {
+  background:#172D43 !important;
+  color:#EDEDEA !important;
+}
+[data-baseweb="select"] [aria-selected="true"] {
+  background:#24594F !important;
+  color:#FFFFFF !important;
+}
 .stButton>button,.stDownloadButton>button { border-radius:8px; border:1px solid #368B74; background:linear-gradient(110deg,#176B59,#239477); color:#fff !important; font-weight:650; transition:.18s ease; }
 .stButton>button:hover,.stDownloadButton>button:hover { border-color:#58B99A; background:#1D8067; color:#fff !important; transform:translateY(-1px); }
 [data-testid="stDataFrame"],[data-testid="stTable"] { border:1px solid #294357; border-radius:9px; overflow:hidden; }
