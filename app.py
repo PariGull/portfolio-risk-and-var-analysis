@@ -626,7 +626,7 @@ with tab1:
         mode="markers",
         marker=dict(
             size=3, color=landscape["Sharpe Ratio"],
-            colorscale=[[0,"#244B69"],[.5,"#238B83"],[1,"#43C28E]],
+            colorscale=[[0, "#244B69"], [0.5, "#238B83"], [1, "#43C28E"]],
             opacity=.88, line=dict(color="#ffffff", width=0.35),
             colorbar=dict(title=dict(text="Sharpe", font=dict(color="#EDEDEA")), tickfont=dict(color="#EDEDEA"))
         ),
