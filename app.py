@@ -642,10 +642,10 @@ with tab1:
     ))
     landscape_fig.update_layout(
         template="plotly_white", height=560,
-        paper_bgcolor="#f8fafc", plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="#f8fafc", plot_bgcolor="#f8fafc",
         margin=dict(l=0,r=0,t=35,b=0), legend=dict(orientation="h",y=1.02),
         scene=dict(
-            bgcolor="rgba(0,0,0,0)",
+            bgcolor="#f8fafc",
             xaxis_title="Annualized volatility (%)",
             yaxis_title="Annualized return (%)",
             zaxis_title="Sharpe ratio",
@@ -799,12 +799,12 @@ with tab2:
     risk_figure = px.bar(
         risk_visual, x="Loss (PKR)", y="Model", color="Measure",
         barmode="group", orientation="h",
-        color_discrete_sequence=["#38d6c5", "#8d83ff"],
+        color_discrete_sequence=["#087f8c", "#6d5bd0"],
         title="One-day loss estimates by risk model",
-        template="plotly_dark"
+        template="plotly_white"
     )
     risk_figure.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
         font=dict(color="#172b4d"), legend_title_text="",
         margin=dict(l=10,r=20,t=55,b=10), height=390
     )
@@ -959,11 +959,11 @@ with tab4:
             cmin=-1, cmax=1, colorbar=dict(title="Correlation")
         )])
         corr_surface.update_layout(
-            template="plotly_dark", height=560,
-            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+            template="plotly_white", height=560,
+            paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
             margin=dict(l=0,r=0,t=35,b=0),
             scene=dict(
-                bgcolor="rgba(0,0,0,0)",
+                bgcolor="#f8fafc",
                 xaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.columns))), ticktext=list(correlation.columns.astype(str))),
                 yaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.index))), ticktext=list(correlation.index.astype(str))),
                 zaxis=dict(title="Correlation", range=[-1,1])
