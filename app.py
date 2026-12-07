@@ -33,64 +33,49 @@ st.set_page_config(
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
 
-# Executive Finance UI — slate, white and restrained blue/teal
+# Professional finance UI — refined slate, ivory and deep blue
 st.markdown("""
 <style>
-:root {
-  --ink:#17243a; --muted:#53647a; --line:#d7e0ea;
-  --navy:#142b4a; --blue:#245b91; --teal:#087f8c;
-}
-.stApp { background:#f5f7fa; color:var(--ink); }
-[data-testid="stHeader"] { background:rgba(245,247,250,.97); }
-[data-testid="stSidebar"] { background:#edf1f6; border-right:1px solid #d5dee8; }
-[data-testid="stSidebar"] * { color:#1c2e45 !important; }
+:root { --ink:#1b2b42; --muted:#586a80; --line:#d5dee8; --navy:#203b5d; --blue:#315f91; --teal:#287f7b; }
+.stApp { background:#f2f5f9; color:var(--ink); }
+[data-testid="stHeader"] { background:rgba(242,245,249,.98); }
+[data-testid="stSidebar"] { background:#e8edf4; border-right:1px solid #d1dbe6; }
+[data-testid="stSidebar"] * { color:#20334d !important; }
 .block-container { max-width:1500px; padding-top:2rem; padding-bottom:3rem; }
-h1,h2,h3,h4 { color:#172b46 !important; letter-spacing:-.018em; }
+h1,h2,h3,h4 { color:#203b5d !important; letter-spacing:-.018em; }
 h1 { font-size:clamp(1.8rem,3vw,2.55rem) !important; font-weight:750 !important; }
 h2,h3 { font-weight:680 !important; }
-p,label,[data-testid="stCaptionContainer"] { color:#53647a; }
-[data-testid="stMetric"] {
-  background:#fff; border:1px solid #d9e2ec; border-top:3px solid #245b91;
-  border-radius:10px; padding:16px 18px; box-shadow:0 2px 8px rgba(24,43,68,.045);
-}
-[data-testid="stMetricLabel"] { color:#53647a !important; font-size:.84rem; font-weight:600; }
-[data-testid="stMetricValue"] { color:#172b46 !important; font-weight:750; }
-[data-testid="stMetricDelta"] { color:#087f65 !important; }
-[data-testid="stTabs"] [role="tablist"] { gap:7px; border-bottom:1px solid #d5dee8; }
-[data-testid="stTabs"] button[role="tab"] { color:#43556d; border-radius:7px 7px 0 0; padding:11px 15px; }
-[data-testid="stTabs"] button[aria-selected="true"] {
-  color:#174c7d; border-bottom:3px solid #245b91; background:#e8eff7; font-weight:700;
-}
-[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stExpander"] { border-color:#d9e2ec !important; border-radius:10px !important; }
-div[data-testid="stAlert"] { border-radius:9px; border:1px solid #d9e2ec; }
-.stButton>button,.stDownloadButton>button {
-  border-radius:8px; border:1px solid #245b91; background:#245b91;
-  color:#fff !important; font-weight:650; transition:.18s ease;
-}
-.stButton>button:hover,.stDownloadButton>button:hover {
-  border-color:#183f68; background:#183f68; color:#fff !important; transform:translateY(-1px);
-}
-[data-testid="stDataFrame],[data-testid="stTable"] { border:1px solid #d9e2ec; border-radius:9px; overflow:hidden; }
-[data-testid="stPlotlyChart"] { background:#fff; border:1px solid #d9e2ec; border-radius:10px; padding:7px 7px 2px; }
-hr { border-color:#d9e2ec !important; }
-input,textarea,[data-baseweb="select"]>div { background-color:#fff !important; color:#1c2e45 !important; border-color:#bdc9d7 !important; }
-small { color:#53647a; }
+p,label,[data-testid="stCaptionContainer"] { color:#586a80; }
+[data-testid="stMetric"] { background:#fff; border:1px solid #d5dee8; border-top:3px solid #315f91; border-radius:11px; padding:16px 18px; box-shadow:0 3px 12px rgba(29,53,82,.06); }
+[data-testid="stMetricLabel"] { color:#586a80 !important; font-size:.84rem; font-weight:600; }
+[data-testid="stMetricValue"] { color:#203b5d !important; font-weight:750; }
+[data-testid="stMetricDelta"] { color:#287f68 !important; }
+[data-testid="stTabs"] [role="tablist"] { gap:7px; border-bottom:1px solid #d1dbe6; }
+[data-testid="stTabs"] button[role="tab"] { color:#4b5e75; border-radius:7px 7px 0 0; padding:11px 15px; }
+[data-testid="stTabs"] button[aria-selected="true"] { color:#244f7a; border-bottom:3px solid #315f91; background:#e4ecf5; font-weight:700; }
+[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stExpander"] { border-color:#d5dee8 !important; border-radius:10px !important; }
+div[data-testid="stAlert"] { border-radius:9px; border:1px solid #d5dee8; }
+.stButton>button,.stDownloadButton>button { border-radius:8px; border:1px solid #315f91; background:#315f91; color:#fff !important; font-weight:650; transition:.18s ease; }
+.stButton>button:hover,.stDownloadButton>button:hover { border-color:#203f63; background:#203f63; color:#fff !important; transform:translateY(-1px); }
+[data-testid="stDataFrame],[data-testid="stTable"] { border:1px solid #d5dee8; border-radius:9px; overflow:hidden; }
+[data-testid="stPlotlyChart"] { background:#fff; border:1px solid #d5dee8; border-radius:11px; padding:8px 8px 3px; }
+hr { border-color:#d5dee8 !important; }
+input,textarea,[data-baseweb="select"]>div { background-color:#fff !important; color:#20334d !important; border-color:#bdc9d7 !important; }
+small { color:#586a80; }
 @media(max-width:768px) { .block-container { padding-left:1rem; padding-right:1rem; } [data-testid="stMetric"] { padding:12px; } }
 </style>
 """, unsafe_allow_html=True)
 
-# Consistent executive palette for Plotly Express charts
 px.defaults.template = "plotly_white"
-px.defaults.color_discrete_sequence = ["#245B91", "#0B8F87", "#D49A35", "#7656A6", "#D45D5D", "#5D7896"]
-
+px.defaults.color_discrete_sequence = ["#315F91", "#287F7B", "#C58A2B", "#7863A8", "#C65C5C", "#71859B"]
 
 st.markdown(
     """
     <div style="padding: 4px 0 18px 0;">
-      <div style="font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#245b91;font-weight:700;">
+      <div style="font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#315f91;font-weight:700;">
         QUANTITATIVE FINANCE • PAKISTAN STOCK EXCHANGE
       </div>
-      <h1 style="margin:.35rem 0 .25rem 0;">PSX Portfolio Risk <span style="color:#0b8f87;">&</span> VaR Simulator</h1>
+      <h1 style="margin:.35rem 0 .25rem 0;">PSX Portfolio Risk <span style="color:#287f7b;">&</span> VaR Simulator</h1>
       <div style="color:#53647a;font-size:1rem;">Portfolio analytics · Risk measurement · Optimization · Model validation</div>
     </div>
     """,
@@ -641,8 +626,9 @@ with tab1:
         mode="markers",
         marker=dict(
             size=3, color=landscape["Sharpe Ratio"],
-            colorscale=[[0,"#4338ca"],[.5,"#0891b2"],[1,"#0f9d78"]],
-            opacity=.72, colorbar=dict(title="Sharpe")
+            colorscale=[[0,"#3657A7"],[.5,"#168A9A"],[1,"#2A8A62"]],
+            opacity=.88, line=dict(color="#ffffff", width=0.35),
+            colorbar=dict(title="Sharpe", tickfont=dict(color="#26384f"), titlefont=dict(color="#26384f"))
         ),
         name="Sampled allocations",
         hovertemplate="Volatility: %{x:.2f}%<br>Return: %{y:.2f}%<br>Sharpe: %{z:.3f}<extra></extra>"
@@ -652,8 +638,8 @@ with tab1:
         y=selected_point["Annualized Return (%)"],
         z=selected_point["Sharpe Ratio"],
         mode="markers+text",
-        marker=dict(size=8, color="#ffca70", symbol="diamond", line=dict(color="#fff0cf",width=1)),
-        text=[selected_portfolio], textposition="top center",
+        marker=dict(size=9, color="#E19A28", symbol="diamond", line=dict(color="#203b5d",width=2)),
+        text=[selected_portfolio], textposition="top center", textfont=dict(color="#203b5d", size=12),
         name="Selected portfolio",
         hovertemplate="Selected: "+selected_portfolio+"<br>Volatility: %{x:.2f}%<br>Return: %{y:.2f}%<br>Sharpe: %{z:.3f}<extra></extra>"
     ))
@@ -664,24 +650,24 @@ with tab1:
         margin=dict(l=0,r=0,t=42,b=0),
         legend=dict(orientation="h", y=1.04, font=dict(color="#26384f")),
         scene=dict(
-            bgcolor="#14243a",
+            bgcolor="#EAF0F6",
             xaxis_title="Annualized volatility (%)",
             yaxis_title="Annualized return (%)",
             zaxis_title="Sharpe ratio",
             xaxis=dict(
-                backgroundcolor="#1c304a", gridcolor="#52677f",
-                linecolor="#8da2b9", zerolinecolor="#71869d",
-                tickfont=dict(color="#f1f5f9"), titlefont=dict(color="#ffffff")
+                backgroundcolor="#DCE5EF", gridcolor="#A9B8C9",
+                linecolor="#8194AA", zerolinecolor="#91A2B5",
+                tickfont=dict(color="#26384f"), titlefont=dict(color="#203b5d")
             ),
             yaxis=dict(
-                backgroundcolor="#1c304a", gridcolor="#52677f",
-                linecolor="#8da2b9", zerolinecolor="#71869d",
-                tickfont=dict(color="#f1f5f9"), titlefont=dict(color="#ffffff")
+                backgroundcolor="#DCE5EF", gridcolor="#A9B8C9",
+                linecolor="#8194AA", zerolinecolor="#91A2B5",
+                tickfont=dict(color="#26384f"), titlefont=dict(color="#203b5d")
             ),
             zaxis=dict(
-                backgroundcolor="#1c304a", gridcolor="#52677f",
-                linecolor="#8da2b9", zerolinecolor="#71869d",
-                tickfont=dict(color="#f1f5f9"), titlefont=dict(color="#ffffff")
+                backgroundcolor="#DCE5EF", gridcolor="#A9B8C9",
+                linecolor="#8194AA", zerolinecolor="#91A2B5",
+                tickfont=dict(color="#26384f"), titlefont=dict(color="#203b5d")
             ),
             camera=dict(eye=dict(x=1.55, y=1.55, z=1.15))
         )
@@ -987,13 +973,13 @@ with tab4:
             z=corr_values,
             x=np.arange(len(correlation.columns)),
             y=np.arange(len(correlation.index)),
-            colorscale="RdYlBu",
-            reversescale=True,
+            colorscale="RdBu_r",
+            reversescale=False,
             cmin=-1, cmax=1,
             colorbar=dict(title="Correlation", tickfont=dict(color="#26384f"), titlefont=dict(color="#26384f")),
-            lighting=dict(ambient=0.72, diffuse=0.85, specular=0.35, roughness=0.55, fresnel=0.12),
+            lighting=dict(ambient=0.82, diffuse=0.9, specular=0.25, roughness=0.65, fresnel=0.08),
             lightposition=dict(x=100, y=200, z=300),
-            contours=dict(z=dict(show=True, usecolormap=True, project_z=True))
+            contours=dict(z=dict(show=True, usecolormap=True, project_z=True, highlightcolor="#203b5d"))
         )])
         corr_surface.update_layout(
             template="plotly_white", height=590,
@@ -1001,10 +987,10 @@ with tab4:
             font=dict(family="Arial, sans-serif", color="#26384f"),
             margin=dict(l=0,r=0,t=35,b=0),
             scene=dict(
-                bgcolor="#14243a",
-                xaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.columns))), ticktext=list(correlation.columns.astype(str)), backgroundcolor="#1c304a", gridcolor="#52677f", linecolor="#8da2b9", tickfont=dict(color="#ffffff"), titlefont=dict(color="#ffffff")),
-                yaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.index))), ticktext=list(correlation.index.astype(str)), backgroundcolor="#1c304a", gridcolor="#52677f", linecolor="#8da2b9", tickfont=dict(color="#ffffff"), titlefont=dict(color="#ffffff")),
-                zaxis=dict(title="Correlation", range=[-1,1], backgroundcolor="#1c304a", gridcolor="#52677f", linecolor="#8da2b9", tickfont=dict(color="#ffffff"), titlefont=dict(color="#ffffff")),
+                bgcolor="#EAF0F6",
+                xaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.columns))), ticktext=list(correlation.columns.astype(str)), backgroundcolor="#DCE5EF", gridcolor="#A9B8C9", linecolor="#8194AA", tickfont=dict(color="#26384f"), titlefont=dict(color="#203b5d")),
+                yaxis=dict(title="Company", tickmode="array", tickvals=list(range(len(correlation.index))), ticktext=list(correlation.index.astype(str)), backgroundcolor="#DCE5EF", gridcolor="#A9B8C9", linecolor="#8194AA", tickfont=dict(color="#26384f"), titlefont=dict(color="#203b5d")),
+                zaxis=dict(title="Correlation", range=[-1,1], backgroundcolor="#DCE5EF", gridcolor="#A9B8C9", linecolor="#8194AA", tickfont=dict(color="#26384f"), titlefont=dict(color="#203b5d")),
                 camera=dict(eye=dict(x=1.55, y=1.55, z=1.15))
             )
         )
