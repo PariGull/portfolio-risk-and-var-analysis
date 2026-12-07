@@ -36,82 +36,33 @@ DATA_DIR = PROJECT_ROOT / "data" / "processed"
 # Premium Quant Finance Terminal UI
 st.markdown("""
 <style>
-:root {
-  --ink: #eaf0fb;
-  --muted: #9aabc4;
-  --panel: #111d31;
-  --panel-2: #17263d;
-  --line: rgba(151, 177, 211, .16);
-  --accent: #35d6c4;
-  --accent-2: #8b7cff;
-}
-.stApp {
-  background:
-    radial-gradient(ellipse at 12% 0%, rgba(48, 103, 166, .22), transparent 34%),
-    radial-gradient(ellipse at 92% 8%, rgba(92, 70, 172, .17), transparent 30%),
-    linear-gradient(145deg, #081321 0%, #0b1728 48%, #0b1423 100%);
-  color: var(--ink);
-}
-[data-testid="stHeader"] { background: rgba(8, 19, 33, .72); }
-[data-testid="stSidebar"] {
-  background: linear-gradient(180deg, #101e32 0%, #0b1626 100%);
-  border-right: 1px solid var(--line);
-}
-[data-testid="stSidebar"] * { color: #e5edf9; }
-.block-container { max-width: 1500px; padding-top: 2rem; padding-bottom: 3rem; }
-h1, h2, h3 { color: #f1f6ff !important; letter-spacing: -.025em; }
-h1 { font-size: clamp(1.8rem, 3vw, 2.55rem) !important; font-weight: 750 !important; }
-h2, h3 { font-weight: 650 !important; }
-p, label, [data-testid="stCaptionContainer"] { color: var(--muted); }
-[data-testid="stMetric"] {
-  background: linear-gradient(145deg, rgba(25, 43, 67, .94), rgba(15, 29, 48, .94));
-  border: 1px solid rgba(113, 157, 204, .22);
-  border-radius: 16px;
-  padding: 17px 19px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
-}
-[data-testid="stMetricLabel"] { color: #9fb2cc !important; font-size: .82rem; }
-[data-testid="stMetricValue"] { color: #f5f8ff !important; font-weight: 750; }
-[data-testid="stMetricDelta"] { color: #54d6bd !important; }
-[data-testid="stTabs"] [role="tablist"] {
-  gap: 8px; border-bottom: 1px solid var(--line);
-}
-[data-testid="stTabs"] button[role="tab"] {
-  color: #a9bad2; border-radius: 10px 10px 0 0; padding: 12px 17px;
-}
-[data-testid="stTabs"] button[aria-selected="true"] {
-  color: #53e0ce; border-bottom: 2px solid #35d6c4;
-  background: rgba(53, 214, 196, .07);
-}
-[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stExpander"] {
-  border-color: var(--line) !important; border-radius: 15px !important;
-}
-div[data-testid="stAlert"] { border-radius: 13px; border: 1px solid var(--line); }
-.stButton > button, .stDownloadButton > button {
-  border-radius: 10px; border: 1px solid rgba(83, 224, 206, .35);
-  background: linear-gradient(110deg, rgba(35, 151, 150, .22), rgba(111, 91, 205, .22));
-  color: #eafcff; font-weight: 650; transition: .2s ease;
-}
-.stButton > button:hover, .stDownloadButton > button:hover {
-  border-color: #53e0ce; color: white; transform: translateY(-1px);
-}
-[data-testid="stDataFrame"], [data-testid="stTable"] {
-  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-}
-[data-testid="stPlotlyChart"] {
-  background: linear-gradient(145deg, rgba(17, 31, 51, .76), rgba(12, 24, 40, .72));
-  border: 1px solid var(--line); border-radius: 16px;
-  padding: 8px 8px 2px; box-shadow: 0 12px 30px rgba(0,0,0,.12);
-}
-hr { border-color: var(--line) !important; }
-input, textarea, [data-baseweb="select"] > div {
-  background-color: #14243a !important; border-color: #2a405d !important;
-}
-small { color: var(--muted); }
-@media (max-width: 768px) {
-  .block-container { padding-left: 1rem; padding-right: 1rem; }
-  [data-testid="stMetric"] { padding: 12px; }
-}
+:root { --ink:#172b4d; --muted:#52647d; --line:#d8e1ec; --accent:#087f8c; }
+.stApp { background:#f3f6fb; color:var(--ink); }
+[data-testid="stHeader"] { background:rgba(243,246,251,.96); }
+[data-testid="stSidebar"] { background:#e8eef6; border-right:1px solid #cbd6e3; }
+[data-testid="stSidebar"] * { color:#172b4d !important; }
+.block-container { max-width:1500px; padding-top:2rem; padding-bottom:3rem; }
+h1,h2,h3,h4 { color:#14243b !important; letter-spacing:-.02em; }
+h1 { font-size:clamp(1.8rem,3vw,2.55rem) !important; font-weight:750 !important; }
+h2,h3 { font-weight:680 !important; }
+p,label,[data-testid="stCaptionContainer"] { color:#52647d; }
+[data-testid="stMetric"] { background:#fff; border:1px solid #d5dfeb; border-left:4px solid #087f8c; border-radius:12px; padding:17px 19px; box-shadow:0 4px 14px rgba(31,52,79,.07); }
+[data-testid="stMetricLabel"] { color:#52647d !important; font-size:.84rem; font-weight:600; }
+[data-testid="stMetricValue"] { color:#14243b !important; font-weight:750; }
+[data-testid="stMetricDelta"] { color:#087f5b !important; }
+[data-testid="stTabs"] [role="tablist"] { gap:8px; border-bottom:1px solid #cbd6e3; }
+[data-testid="stTabs"] button[role="tab"] { color:#40536d; border-radius:9px 9px 0 0; padding:12px 17px; }
+[data-testid="stTabs"] button[aria-selected="true"] { color:#076b78; border-bottom:3px solid #087f8c; background:#e2f3f4; font-weight:700; }
+[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stExpander"] { border-color:#d5dfeb !important; border-radius:12px !important; }
+div[data-testid="stAlert"] { border-radius:10px; border:1px solid #d5dfeb; }
+.stButton>button,.stDownloadButton>button { border-radius:9px; border:1px solid #087f8c; background:#087f8c; color:#fff !important; font-weight:650; transition:.18s ease; }
+.stButton>button:hover,.stDownloadButton>button:hover { border-color:#075e68; background:#075e68; color:#fff !important; transform:translateY(-1px); }
+[data-testid="stDataFrame],[data-testid="stTable"] { border:1px solid #d5dfeb; border-radius:10px; overflow:hidden; }
+[data-testid="stPlotlyChart"] { background:#fff; border:1px solid #d5dfeb; border-radius:12px; padding:8px 8px 2px; box-shadow:0 4px 14px rgba(31,52,79,.06); }
+hr { border-color:#d5dfeb !important; }
+input,textarea,[data-baseweb="select"]>div { background-color:#fff !important; color:#172b4d !important; border-color:#b9c7d8 !important; }
+small { color:#52647d; }
+@media(max-width:768px) { .block-container { padding-left:1rem; padding-right:1rem; } [data-testid="stMetric"] { padding:12px; } }
 </style>
 """, unsafe_allow_html=True)
 
@@ -119,11 +70,11 @@ small { color: var(--muted); }
 st.markdown(
     """
     <div style="padding: 4px 0 18px 0;">
-      <div style="font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#53d9c9;font-weight:700;">
+      <div style="font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#087f8c;font-weight:700;">
         QUANTITATIVE FINANCE • PAKISTAN STOCK EXCHANGE
       </div>
-      <h1 style="margin:.35rem 0 .25rem 0;">PSX Portfolio Risk <span style="color:#53d9c9;">&</span> VaR Simulator</h1>
-      <div style="color:#9aabc4;font-size:1rem;">Portfolio analytics · Risk measurement · Optimization · Model validation</div>
+      <h1 style="margin:.35rem 0 .25rem 0;">PSX Portfolio Risk <span style="color:#087f8c;">&</span> VaR Simulator</h1>
+      <div style="color:#52647d;font-size:1rem;">Portfolio analytics · Risk measurement · Optimization · Model validation</div>
     </div>
     """,
     unsafe_allow_html=True
@@ -673,7 +624,7 @@ with tab1:
         mode="markers",
         marker=dict(
             size=3, color=landscape["Sharpe Ratio"],
-            colorscale=[[0,"#6658b8"],[.5,"#278eaa"],[1,"#55e0c2"]],
+            colorscale=[[0,"#4338ca"],[.5,"#0891b2"],[1,"#0f9d78"]],
             opacity=.72, colorbar=dict(title="Sharpe")
         ),
         name="Sampled allocations",
@@ -690,15 +641,15 @@ with tab1:
         hovertemplate="Selected: "+selected_portfolio+"<br>Volatility: %{x:.2f}%<br>Return: %{y:.2f}%<br>Sharpe: %{z:.3f}<extra></extra>"
     ))
     landscape_fig.update_layout(
-        template="plotly_dark", height=560,
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        template="plotly_white", height=560,
+        paper_bgcolor="#f8fafc", plot_bgcolor="rgba(0,0,0,0)",
         margin=dict(l=0,r=0,t=35,b=0), legend=dict(orientation="h",y=1.02),
         scene=dict(
             bgcolor="rgba(0,0,0,0)",
             xaxis_title="Annualized volatility (%)",
             yaxis_title="Annualized return (%)",
             zaxis_title="Sharpe ratio",
-            xaxis=dict(gridcolor="rgba(170,190,220,.16)"),
+            xaxis=dict(gridcolor="rgba(100,116,139,.28)"),
             yaxis=dict(gridcolor="rgba(170,190,220,.16)"),
             zaxis=dict(gridcolor="rgba(170,190,220,.16)")
         )
@@ -854,7 +805,7 @@ with tab2:
     )
     risk_figure.update_layout(
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#dce8f8"), legend_title_text="",
+        font=dict(color="#172b4d"), legend_title_text="",
         margin=dict(l=10,r=20,t=55,b=10), height=390
     )
     st.plotly_chart(risk_figure, use_container_width=True)
@@ -1004,7 +955,7 @@ with tab4:
             z=corr_values,
             x=np.arange(len(correlation.columns)),
             y=np.arange(len(correlation.index)),
-            colorscale=[[0,"#6658b8"],[.5,"#172f4b"],[1,"#42d7c5"]],
+            colorscale=[[0,"#4338ca"],[.5,"#e0f2fe"],[1,"#0f9d78"]],
             cmin=-1, cmax=1, colorbar=dict(title="Correlation")
         )])
         corr_surface.update_layout(
